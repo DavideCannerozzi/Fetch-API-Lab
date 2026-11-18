@@ -1,4 +1,3 @@
-import { useState } from "react";
 import BadgeList from "./components/BadgeList/BadgeList";
 import InputApi from "./components/InputApi/InputApi";
 import ApiViewer from "./components/ApiViewer/ApiViewer";
@@ -10,8 +9,7 @@ interface ApiResponse {
 }
 
 function App() {
-  const [data, setData] = useState<ApiResponse | null>(null);
-  const { fetchApi, loading, error, setError, controller } =
+  const { fetchApi, loading, error, setError, controller, setData, data } =
     useFetchApi<ApiResponse>();
 
   return (
