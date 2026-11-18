@@ -53,7 +53,7 @@ export default function InputApi({
 
   return (
     <>
-      <div className="flex flex-col md:flex-row justify-center items-center mt-8 gap-4 md:gap-0">
+      <div className="flex flex-col md:flex-row justify-center items-center md:items-start mt-8 gap-4 md:gap-0">
         <div className="relative w-full md:w-1/2">
           <input
             type="text"
@@ -62,17 +62,22 @@ export default function InputApi({
             value={selectedUrl}
             onChange={(e) => setSelectedUrl(e.target.value)}
           />
-          {copied && <p className="text-center">Copied!</p>}
+
+          <p role="status" className="min-h-6 text-center">
+            {copied ? "Copied!" : ""}
+          </p>
+
           <button
             onClick={copyUrl}
             aria-label="copy-url"
-            className="absolute right-3 top-1/2 -translate-y-1/2 cursor-pointer"
+            className="absolute right-3 top-6 -translate-y-1/2 cursor-pointer"
+            disabled={!selectedUrl}
           >
             📋
           </button>
         </div>
 
-        <div className="flex gap-4 md:ml-8">
+        <div className="flex gap-4 md:ml-8 md:mt-1">
           <button
             className="bg-transparent hover:bg-blue-500 text-blue-700 font-semibold hover:text-white py-2 px-4 border border-blue-500 hover:border-transparent rounded cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
             onClick={handleFetch}

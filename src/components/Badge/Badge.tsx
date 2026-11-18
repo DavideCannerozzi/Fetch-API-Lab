@@ -8,7 +8,7 @@ export default function Badge({ name, color, onClick }: BadgeProps) {
   return (
     <div className="w-full">
       <button
-        className={`w-full h-12 cursor-pointer text-white`}
+        className={`w-full h-12 cursor-pointer text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black`}
         style={{ backgroundColor: color }}
         onClick={onClick}
         aria-label={`Select category ${name}`}
