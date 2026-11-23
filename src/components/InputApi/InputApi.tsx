@@ -55,7 +55,9 @@ export default function InputApi({
     <>
       <div className="flex flex-col md:flex-row justify-center items-center md:items-start mt-8 gap-4 md:gap-0">
         <div className="relative w-full md:w-1/2">
+          <label htmlFor="APIURL" className="sr-only">API URL</label>
           <input
+            id="APIURL"
             type="text"
             placeholder="Enter API URL or select a category"
             className="w-full p-3 pr-10 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
