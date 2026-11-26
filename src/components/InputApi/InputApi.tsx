@@ -105,7 +105,9 @@ export default function InputApi({
           </p>
         </div>
       </div>
-      <div>{error && <p className="mt-12 text-red-600">⚠️ {error}</p>}</div>
+      <div role="status">
+        {error && <p className="mt-12 text-red-600">⚠️ {error}</p>}
+      </div>
     </>
   );
 }
