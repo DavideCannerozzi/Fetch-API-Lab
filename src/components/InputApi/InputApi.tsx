@@ -24,17 +24,21 @@ export default function InputApi({
 }: InputApiProps) {
   const { selectedUrl, setSelectedUrl } = useApiContext();
   const [copied, setCopied] = useState(false);
+  const [fetchStatus, setFetchStatus] = useState("");
 
   const handleFetch = async () => {
     if (!selectedUrl) return;
+    setFetchStatus("");
     const data = await fetchApi(selectedUrl);
     setData(data);
+    setFetchStatus(data !== null ? "API response loaded." : "");
   };
 
   const clearInput = () => {
     setSelectedUrl("");
     setData(null);
     setError(null);
+    setFetchStatus("");
     controller?.current.abort();
   };
 
@@ -55,7 +59,9 @@ export default function InputApi({
     <>
       <div className="flex flex-col md:flex-row justify-center items-center md:items-start mt-8 gap-4 md:gap-0">
         <div className="relative w-full md:w-1/2">
-          <label htmlFor="APIURL" className="sr-only">API URL</label>
+          <label htmlFor="APIURL" className="sr-only">
+            API URL
+          </label>
           <input
             id="APIURL"
             type="text"
@@ -94,6 +100,9 @@ export default function InputApi({
           >
             Clear
           </button>
+          <p role="status" className="sr-only">
+            {fetchStatus}
+          </p>
         </div>
       </div>
       <div>{error && <p className="mt-12 text-red-600">⚠️ {error}</p>}</div>
