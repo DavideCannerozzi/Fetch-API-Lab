@@ -23,7 +23,8 @@ export default function InputApi({
   controller,
 }: InputApiProps) {
   const { selectedUrl, setSelectedUrl } = useApiContext();
-  const [copied, setCopied] = useState(false);
+  const [copyStatus, setCopyStatus] =
+    useState<"idle" | "success" | "error">("idle");
   const [fetchStatus, setFetchStatus] = useState("");
 
   const handleFetch = async () => {
@@ -43,17 +44,21 @@ export default function InputApi({
   };
 
   const copyUrl = async () => {
-    await navigator.clipboard.writeText(selectedUrl);
-    setCopied(true);
+    try {
+      await navigator.clipboard.writeText(selectedUrl);
+      setCopyStatus("success");
+    } catch {
+      setCopyStatus("error");
+    }
   };
 
   useEffect(() => {
-    if (!copied) return;
+    if (copyStatus !== "success") return;
     const timer = setTimeout(() => {
-      setCopied(false);
+      setCopyStatus("idle");
     }, 1500);
     return () => clearTimeout(timer);
-  }, [copied]);
+  }, [copyStatus]);
 
   return (
     <>
@@ -72,7 +77,8 @@ export default function InputApi({
           />
 
           <p role="status" className="min-h-6 text-center">
-            {copied ? "Copied!" : ""}
+            {copyStatus === "success" && "Copied!"}
+            {copyStatus === "error" && "Could not copy the URL."}
           </p>
 
           <button

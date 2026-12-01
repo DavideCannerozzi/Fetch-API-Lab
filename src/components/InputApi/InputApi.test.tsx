@@ -56,8 +56,12 @@ describe("Test InputApi component", () => {
       expect(mockSetData).toHaveBeenCalledWith({ test: "data" });
     });
   });
-  it("should copy the url inside the input", async () => {
+  it("should report a failed copy and confirm a successful retry", async () => {
     const user = userEvent.setup();
+    const writeText = vi
+      .spyOn(navigator.clipboard, "writeText")
+      .mockRejectedValueOnce(new DOMException("Clipboard denied", "NotAllowedError"));
+
     render(
       <InputApi
         setData={mockSetData}
@@ -68,6 +72,19 @@ describe("Test InputApi component", () => {
         controller={{ current: new AbortController() }}
       />,
     );
-    await user.click(screen.getByLabelText("copy-url"));
+    const copyButton = screen.getByRole("button", { name: "copy-url" });
+    expect(screen.queryByText("Could not copy the URL.")).not.toBeInTheDocument();
+
+    try {
+      await user.click(copyButton);
+      const status = await screen.findByText("Could not copy the URL.");
+      expect(status).toHaveAttribute("role", "status");
+
+      await user.click(copyButton);
+      expect(status).toHaveTextContent("Copied!");
+      expect(await navigator.clipboard.readText()).toBe("https://fake-api.com");
+    } finally {
+      writeText.mockRestore();
+    }
   });
 });
