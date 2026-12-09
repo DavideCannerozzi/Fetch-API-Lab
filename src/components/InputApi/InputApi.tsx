@@ -23,8 +23,9 @@ export default function InputApi({
   controller,
 }: InputApiProps) {
   const { selectedUrl, setSelectedUrl } = useApiContext();
-  const [copyStatus, setCopyStatus] =
-    useState<"idle" | "success" | "error">("idle");
+  const [copyStatus, setCopyStatus] = useState<"idle" | "success" | "error">(
+    "idle",
+  );
   const [fetchStatus, setFetchStatus] = useState("");
 
   const handleFetch = async () => {
@@ -53,7 +54,6 @@ export default function InputApi({
   };
 
   useEffect(() => {
-    if (copyStatus !== "success") return;
     const timer = setTimeout(() => {
       setCopyStatus("idle");
     }, 1500);
